@@ -1,0 +1,44 @@
+{
+  "name": "حاسبة المعدل التراكمي — جامعة البلقاء التطبيقية",
+  "short_name": "حاسبة المعدل",
+  "description": "احسب معدلك التراكمي وخطّط للتخرج وتتبّع تطوّر معدلك فصلاً بفصل.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "faviconM/android-chrome-192x192-M.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "faviconM/android-chrome-512x512-M.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "faviconM/apple-touch-icon-M.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "faviconM/favicon-32x32-M.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "faviconM/favicon-16x16-M.png",
+      "sizes": "16x16",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
