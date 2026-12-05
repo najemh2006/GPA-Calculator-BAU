@@ -29,9 +29,9 @@
     };
 
     const Store = {
-        get: (key) => { try { return localStorage.getItem(key); } catch(e) { return null; } },
-        set: (key, val) => { try { localStorage.setItem(key, val); return true; } catch(e) { return false; } },
-        remove: (key) => { try { localStorage.removeItem(key); } catch(e) {} }
+        get: (key) => { try { return localStorage.getItem(key); } catch (e) { return null; } },
+        set: (key, val) => { try { localStorage.setItem(key, val); return true; } catch (e) { return false; } },
+        remove: (key) => { try { localStorage.removeItem(key); } catch (e) { } }
     };
 
     const GRADES = [
@@ -831,6 +831,30 @@
     }
 
     // ==========================================
+    // ملاءمة النوافذ مع لوحة مفاتيح الهاتف
+    // ==========================================
+    const vv = window.visualViewport;
+
+    function syncViewport() {
+        const root = document.documentElement.style;
+        root.setProperty('--vv-h', `${vv ? vv.height : window.innerHeight}px`);
+        root.setProperty('--vv-top', `${vv ? vv.offsetTop : 0}px`);
+    }
+    syncViewport();
+    if (vv) {
+        vv.addEventListener('resize', syncViewport);
+        vv.addEventListener('scroll', syncViewport);
+    }
+    window.addEventListener('orientationchange', syncViewport);
+
+    // عند الضغط على حقل داخل النافذة: اجعله في منتصف المساحة المرئية
+    document.addEventListener('focusin', (e) => {
+        const el = e.target;
+        if (!el.matches || !el.matches('.bau-modal input')) return;
+        setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
+    });
+
+    // ==========================================
     // نافذة التفاصيل والمحاكاة
     // ==========================================
     const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -960,7 +984,7 @@
             const abs = Math.abs(impact);
             const [tone, label] = abs >= 0.15 ? ['strong', '⚡ تأثير كبير']
                 : abs >= 0.05 ? ['medium', 'تأثير متوسط']
-                : ['light', '🪶 تأثير بسيط'];
+                    : ['light', '🪶 تأثير بسيط'];
             parts.push(item('icon-history', 'أثر ما أدخلته الآن',
                 row(`effect-row--${tone}`,
                     span('', 'التغيّر في معدلك التراكمي'),
@@ -981,7 +1005,7 @@
 
             const [tone, toneLabel] = swing <= 0.15 ? ['ok', 'أداء مستقر']
                 : swing <= 0.35 ? ['medium', 'تذبذب متوسط']
-                : ['strong', 'أداء متقلب'];
+                    : ['strong', 'أداء متقلب'];
 
             const rows = [
                 row('', span('', 'متوسط التغيّر لكل فصل'), counter(rate, { prefix: rate >= 0 ? '+' : '', cls: rate >= 0 ? 'is-up' : 'is-down' })),
@@ -1362,7 +1386,7 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('sw.js').catch(() => {});
+            navigator.serviceWorker.register('sw.js').catch(() => { });
         });
     }
 
