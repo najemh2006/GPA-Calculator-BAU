@@ -1188,7 +1188,11 @@ body {
 
 .bau-modal {
   position: fixed;
-  inset: 0;
+  inset: auto;
+  top: var(--vv-top, 0px);
+  left: 0;
+  right: 0;
+  height: var(--vv-h, 100%);
   z-index: 10000;
   display: flex;
   align-items: center;
@@ -1214,7 +1218,7 @@ body {
 .bau-modal-card {
   position: relative;
   width: min(440px, 94vw);
-  max-height: 86vh;
+  max-height: min(86vh, calc(var(--vv-h, 100vh) - 2rem));
   padding: 20px 22px 22px;
   background: #ffffff;
   border-radius: 20px;
@@ -1503,8 +1507,21 @@ body {
 }
 
 /* ---- نافذة المعدلات السابقة ---- */
+.bau-modal-card--history {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bau-modal-card--history .bau-modal-header,
+.bau-modal-card--history .hist-footer {
+  flex-shrink: 0;
+}
+
 .hist-list {
   max-height: 42vh;
+  flex: 0 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
